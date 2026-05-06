@@ -201,16 +201,16 @@ static void OpenGLRenderer_EndDraw() {
   int viewport_width = drawable_width, viewport_height = drawable_height;
 
   if (!g_config.ignore_aspect_ratio) {
-    if (viewport_width * g_draw_height < viewport_height * g_draw_width)
-      if (!g_config.tv_aspect_ratio)
-        viewport_height = viewport_width * g_draw_height / g_draw_width;  // limit height
-      else
-        viewport_height = viewport_width * 3 / 4;                         // limit height
-    else
-      if (!g_config.tv_aspect_ratio)
-        viewport_width = viewport_height * g_draw_width / g_draw_height;  // limit width
-      else
-        viewport_width = viewport_height * 4 / 3;                         // limit width
+    if (viewport_width * g_draw_height < viewport_height * g_draw_width) {
+      // TODO test
+      viewport_height = viewport_width * g_draw_height / g_draw_width;  // limit height
+      if (g_config.tv_aspect_ratio)
+        viewport_height = viewport_height * 7 / 8;
+    } else {
+      viewport_width = viewport_height * g_draw_width / g_draw_height;  // limit width
+      if (g_config.tv_aspect_ratio)
+        viewport_width = viewport_width * 8 / 7;
+    }
   }
 
   int viewport_x = (drawable_width - viewport_width) >> 1;

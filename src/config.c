@@ -418,6 +418,10 @@ static bool HandleIniConfig(int section, const char *key, char *value) {
       while ((s = NextDelim(&value, ',')) != NULL) {
         if (strcmp(s, "extend_y") == 0)
           h = 240, g_config.extend_y = true;
+        else if (strcmp(s, "aspect") == 0) {
+          g_config.tv_aspect_ratio = true;
+          h = h * 7 / 8;
+        }
         else if (strcmp(s, "16:9") == 0)
           g_config.extended_aspect_ratio = (h * 16 / 9 - 256) / 2;
         else if (strcmp(s, "16:10") == 0)
@@ -426,11 +430,11 @@ static bool HandleIniConfig(int section, const char *key, char *value) {
           g_config.extended_aspect_ratio = (h * 18 / 9 - 256) / 2;
         else if (strcmp(s, "8:7") == 0)
           g_config.extended_aspect_ratio = 0;
-        else if (strcmp(s, "4:3") == 0) {
+        else if (strcmp(s, "4:3") == 0 || strcmp(s, "64:49") == 0) {
           g_config.extended_aspect_ratio = 0;
           g_config.tv_aspect_ratio = true;
-	}
-	else if (strcmp(s, "unchanged_sprites") == 0)
+        }
+        else if (strcmp(s, "unchanged_sprites") == 0)
           nospr = true;
         else if (strcmp(s, "no_visual_fixes") == 0)
           novis = true;

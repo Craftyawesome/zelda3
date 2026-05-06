@@ -230,7 +230,7 @@ static bool SdlRenderer_Init(SDL_Window *window) {
     if(!g_config.tv_aspect_ratio)
       SDL_RenderSetLogicalSize(renderer, g_snes_width, g_snes_height);
     else
-      SDL_RenderSetLogicalSize(renderer, 4, 3);
+      SDL_RenderSetLogicalSize(renderer, g_snes_width * 8, g_snes_height * 7);
   }
   if (g_config.linear_filtering)
     SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "best");
